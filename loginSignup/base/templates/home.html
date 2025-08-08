@@ -1,4 +1,68 @@
-home
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple CRUD</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { margin: 5px; }
+    table { margin-top: 20px; border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <h2>Simple CRUD</h2>
+  <input type="text" id="name" placeholder="Enter name">
+  <button onclick="create()">Add</button>
+
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    let data = [];
+
+    function renderTable() {
+      const tableBody = document.getElementById("tableBody");
+      tableBody.innerHTML = "";
+      data.forEach((item, index) => {
+        tableBody.innerHTML += `
+          <tr>
+            <td><input type="text" value="${item}" onchange="update(${index}, this.value)"></td>
+            <td><button onclick="deleteItem(${index})">Delete</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function create() {
+      const name = document.getElementById("name").value;
+      if (name.trim() === "") return;
+      data.push(name);
+      document.getElementById("name").value = "";
+      renderTable();
+    }
+
+    function update(index, newValue) {
+      data[index] = newValue;
+      renderTable();
+    }
+
+    function deleteItem(index) {
+      data.splice(index, 1);
+      renderTable();
+    }
+  </script>
+
+</body>
+</html>
 
 <form action="accounts/login/" method="post">
     {% csrf_token %}
